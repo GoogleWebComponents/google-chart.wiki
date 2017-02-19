@@ -40,7 +40,7 @@ See the next sections for more information on the new elements and properties as
 - Properties
   - rows
   - cols
-  - data: A DataTable in 2D-Array format.
+  - value: A DataTable in 2D-Array format.
   - view
   - viewTransformer
 
@@ -72,7 +72,7 @@ Chart listens for the `data` changed event from the DataTable to update.
 
 ```html
 <google-chart>
-  <google-chart-data-table rows="[[rows]]" cols="[[cols]]"></google-chart-data-table>
+  <google-chart-data rows="[[rows]]" cols="[[cols]]"></google-chart-data>
 </google-chart>
 ```
 
@@ -80,7 +80,7 @@ Chart listens for the `data` changed event from the DataTable to update.
 
 ```html
 <google-chart>
-  <google-chart-data-table data="[[data]]"></google-chart-data-table>
+  <google-chart-data value="[[data]]"></google-chart-data>
 </google-chart>
 ```
 
@@ -89,7 +89,7 @@ Chart listens for the `data` changed event from the DataTable to update.
 ```html
 <google-chart>
   <iron-ajax auto url="..." handle-as="json" last-response="{{data}}"></iron-ajax>
-  <google-chart-data-table data="[[data]]"></google-chart-data-table>
+  <google-chart-data value="[[data]]"></google-chart-data>
 </google-chart>
 ```
 
@@ -110,7 +110,7 @@ A DataView transforming function can be invoked to manipulate the data shown (e.
 ```html
 <google-chart>
   <iron-ajax auto url="..." handle-as="json" last-response="{{data}}"></iron-ajax>
-  <google-chart-data-table data="[[data]]" view-transformer="_createView"></google-chart-data-table>
+  <google-chart-data value="[[data]]" view-transformer="_createView"></google-chart-data>
 </google-chart>
 ```
 
@@ -122,7 +122,7 @@ The DataTable is drawn via the Dashboard, which will distribute the data to each
 
 ```html
 <google-chart-dashboard>
-  <google-chart-data-table data="[[data]]"></google-chart-data-table>
+  <google-chart-data value="[[data]]"></google-chart-data>
   <google-chart type="bar"></google-chart>
   <google-chart type="column"></google-chart>
 </google-chart>
@@ -134,7 +134,7 @@ The same will work with a properly configured Control, as well.
 
 ```html
 <google-chart-dashboard>
-  <google-chart-data-table data="[[data]]"></google-chart-data-table>
+  <google-chart-data value="[[data]]"></google-chart-data>
   <google-chart></google-chart>
   <google-chart-control filter="[[columnName]]"></google-chart-control>
 </google-chart>
