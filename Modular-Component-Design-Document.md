@@ -8,7 +8,7 @@ See the next sections for more information on the new elements and properties as
   This alleviates needing to load the libraries and map the constructors.
   It is also required for adding charts to a Dashboard.
 - Charts no longer load URLs.
-  If data is needed from the network, loading separately is now required.
+  If data is needed from the network, loading separately is now required (e.g. with an `iron-ajax`).
   This gives more flexibility and removes complexity from the `<google-chart>` element.
 - Charts now only draw `DataTable` or `DataView` objects (i.e. no longer parse data).
   Include a `<google-chart-data>` element to parse data with more flexibility and efficiency.
