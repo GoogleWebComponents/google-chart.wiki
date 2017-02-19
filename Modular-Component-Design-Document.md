@@ -1,11 +1,34 @@
 The following are ideas for created a more modular API to the Google Chart functionality.
 
+## Major Changes
+
+See the next sections for more information on the new elements and properties as well as examples.
+
+- Charts will be drawn with the `ChartWrapper`.
+  This alleviates needing to load the libraries and map the constructors.
+- Charts no longer load URLs.
+  If data is needed from the network, loading separately is now required.
+  This gives more flexibility and removes complexity from the `<google-chart>` element.
+- Charts now only draw `DataTable` or `DataView` objects (i.e. no longer parse data).
+  Include a `<google-chart-data>` element to parse data with more flexibility and efficiency.
+- The new `<google-chart-data>` element listens for slice events on its properties.
+  This allows for using the normal Polymer array manipulations and have the changes reflected.
+- Charts can now be drawn in a `Dashboard`.
+  Multiple charts can be put into one `<google-chart-dashboard>` element to share data.
+  This allows for sharing one `DataTable` and also enables controls.
+- In order to facilitate data sharing, a new `view` attribute is added to `<google-chart>` and `<google-chart-data>` to filter the `DataTable`.
+- A `viewTransformer` property has also been added to `<google-chart>` and `<google-chart-data>`.
+  This function allows the user to manipulate the used `DataView` as they see fit.
+- Charts can now be controlled!
+  Adding a `<google-chart-control>` to a `<google-chart-dashboard>` will control charts in the same `<google-chart-dashboard>`.
+
 ## Elements
 
 ### google-chart
 
-- Properties:
+- Properties
   - type: The type of chart to draw
+  - options
   - data: A DataTable or DataView to draw
   - view: The result of one or more calls to [DataView.toJSON](https://developers.google.com/chart/interactive/docs/reference#DataView_toJSON)
   - viewTransformer: A function provided with one parameter, a DataView
@@ -33,9 +56,9 @@ The following are ideas for created a more modular API to the Google Chart funct
 
 - Required Parent: google-chart-dashboard
 - Properties
-  - data
+  - type
   - filter-index, filter-label
-  - min, max
+  - options
   - state
   - ui
 
