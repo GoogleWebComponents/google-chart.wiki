@@ -4,8 +4,9 @@ The following are ideas for created a more modular API to the Google Chart funct
 
 See the next sections for more information on the new elements and properties as well as examples.
 
-- Charts will be drawn with the `ChartWrapper`.
+- Charts will be drawn via a [`ChartWrapper`](https://developers.google.com/chart/interactive/docs/reference#chartwrapperobject).
   This alleviates needing to load the libraries and map the constructors.
+  It is also required for adding charts to a Dashboard.
 - Charts no longer load URLs.
   If data is needed from the network, loading separately is now required.
   This gives more flexibility and removes complexity from the `<google-chart>` element.
