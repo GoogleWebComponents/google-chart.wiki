@@ -21,6 +21,8 @@ See the next sections for more information on the new elements and properties as
   This function allows the user to manipulate the used `DataView` as they see fit.
 - Charts can now be controlled!
   Adding a `<google-chart-control>` to a `<google-chart-dashboard>` will control charts in the same `<google-chart-dashboard>`.
+- A new `<google-chart-query>` element is available.
+  This element allows for working with servers that implement the [Chart Tools DataSource Protocol](https://developers.google.com/chart/interactive/docs/dev/implementing_data_source).
 
 ## Elements
 
@@ -43,6 +45,13 @@ See the next sections for more information on the new elements and properties as
   - value: A DataTable in 2D-Array format.
   - view
   - viewTransformer
+
+### google-chart-query
+
+For working with servers that implement the [Chart Tools DataSource Protocol](https://developers.google.com/chart/interactive/docs/dev/implementing_data_source).
+
+- Properties: url, query, refresh
+- Fires: google-chart-error, google-chart-warning
 
 ### google-chart-dashboard
 
@@ -88,7 +97,7 @@ Chart listens for the `data` changed event from the DataTable to update.
 
 ```html
 <google-chart>
-  <iron-ajax auto url="..." handle-as="json" last-response="{{data}}"></iron-ajax>
+  <iron-ajax auto url="[[url]]" handle-as="json" last-response="{{data}}"></iron-ajax>
   <google-chart-data value="[[data]]"></google-chart-data>
 </google-chart>
 ```
@@ -99,7 +108,7 @@ Chart listens for the `data` changed event from the Query to update.
 
 ```html
 <google-chart>
-  <google-chart-query url="" query="..."></google-chart-query>
+  <google-chart-query url="[[url]]" query="[[query]]"></google-chart-query>
 </google-chart>
 ```
 
@@ -109,7 +118,7 @@ A DataView transforming function can be invoked to manipulate the data shown (e.
 
 ```html
 <google-chart>
-  <iron-ajax auto url="..." handle-as="json" last-response="{{data}}"></iron-ajax>
+  <iron-ajax auto url="[[url]]" handle-as="json" last-response="{{data}}"></iron-ajax>
   <google-chart-data value="[[data]]" view-transformer="_createView"></google-chart-data>
 </google-chart>
 ```
