@@ -15,7 +15,7 @@ See the next sections for more information on the new elements and properties as
 - Charts now only draw `DataTable` or `DataView` objects (i.e. no longer parse data).
   Include a `<google-chart-data>` element to parse data with more flexibility and efficiency.
 - The new `<google-chart-data>` element listens for slice events on its properties.
-  This allows for using the normal Polymer array manipulations and have the changes reflected.
+  This allows for using the normal Polymer array manipulations and have the changes reflected. (these manipulations to be debounced)
 - Charts can now be drawn in a `Dashboard`.
   Multiple charts can be put into one `<google-chart-dashboard>` element to share data.
   This allows for sharing one `DataTable` and also enables controls.
