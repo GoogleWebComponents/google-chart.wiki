@@ -121,7 +121,6 @@ A DataView transforming function can be invoked to manipulate the data shown (e.
 
 ```html
 <google-chart>
-  <iron-ajax auto url="[[url]]" handle-as="json" last-response="{{data}}"></iron-ajax>
   <google-chart-data value="[[data]]" view-transformer="_createView"></google-chart-data>
 </google-chart>
 ```
