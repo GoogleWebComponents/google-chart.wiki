@@ -1,4 +1,6 @@
 The following are ideas for created a more modular API to the Google Chart functionality.
+I believe these modularizations bring the element more in-line with web-component design paradigm.
+They will add a great deal of functionality while at the same time reducing code complexity.
 
 ## Major Changes
 
